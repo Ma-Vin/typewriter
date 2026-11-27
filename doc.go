@@ -21,6 +21,7 @@ There are permutations of the following categories for each severity
 
 Arguments are handled in the manner of “fmt.Sprint”/“fmt.Sprintf”
 In addition, there exists an indicator if the severity is enabled or not.
+The “error“and “fatal“ variants without “panic“ and “exit“ return an [error] with log message.
 
 # 2. Configuration
 

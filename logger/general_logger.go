@@ -3,6 +3,7 @@ package logger
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"runtime"
@@ -301,66 +302,74 @@ func (l GeneralLogger) WarningCtxWithPanicf(context context.Context, format stri
 
 // Logs a message if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) Error(args ...any) {
+func (l GeneralLogger) Error(args ...any) error {
 	if l.errorEnabled {
 		l.write(common.ERROR_SEVERITY, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) ErrorWithCorrelation(correlationId string, args ...any) {
+func (l GeneralLogger) ErrorWithCorrelation(correlationId string, args ...any) error {
 	if l.errorEnabled {
 		l.writeWithCorrelation(common.ERROR_SEVERITY, correlationId, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with custom values if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) ErrorCustom(customValues map[string]any, args ...any) {
+func (l GeneralLogger) ErrorCustom(customValues map[string]any, args ...any) error {
 	if l.errorEnabled {
 		l.writeCustom(common.ERROR_SEVERITY, l.determineMessageWithCallstack(args...), customValues)
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with a correlation id from context if error level is enabled.
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) ErrorCtx(context context.Context, args ...any) {
+func (l GeneralLogger) ErrorCtx(context context.Context, args ...any) error {
 	if l.errorEnabled {
 		l.writeWithCtx(common.ERROR_SEVERITY, context, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message derived from format if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) Errorf(format string, args ...any) {
+func (l GeneralLogger) Errorf(format string, args ...any) error {
 	if l.errorEnabled {
 		l.write(common.ERROR_SEVERITY, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) ErrorWithCorrelationf(correlationId string, format string, args ...any) {
+func (l GeneralLogger) ErrorWithCorrelationf(correlationId string, format string, args ...any) error {
 	if l.errorEnabled {
 		l.writeWithCorrelation(common.ERROR_SEVERITY, correlationId, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with custom values if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) ErrorCustomf(customValues map[string]any, format string, args ...any) {
+func (l GeneralLogger) ErrorCustomf(customValues map[string]any, format string, args ...any) error {
 	if l.errorEnabled {
 		l.writeCustom(common.ERROR_SEVERITY, l.determineFormattedMessageWithCallstack(format, args...), customValues)
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id from context if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) ErrorCtxf(context context.Context, format string, args ...any) {
+func (l GeneralLogger) ErrorCtxf(context context.Context, format string, args ...any) error {
 	if l.errorEnabled {
 		l.writeWithCtx(common.ERROR_SEVERITY, context, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
@@ -421,66 +430,74 @@ func (l GeneralLogger) ErrorCtxWithPanicf(context context.Context, format string
 
 // Logs a message if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) Fatal(args ...any) {
+func (l GeneralLogger) Fatal(args ...any) error {
 	if l.fatalEnabled {
 		l.write(common.FATAL_SEVERITY, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) FatalWithCorrelation(correlationId string, args ...any) {
+func (l GeneralLogger) FatalWithCorrelation(correlationId string, args ...any) error {
 	if l.fatalEnabled {
 		l.writeWithCorrelation(common.FATAL_SEVERITY, correlationId, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with custom values if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) FatalCustom(customValues map[string]any, args ...any) {
+func (l GeneralLogger) FatalCustom(customValues map[string]any, args ...any) error {
 	if l.fatalEnabled {
 		l.writeCustom(common.FATAL_SEVERITY, l.determineMessageWithCallstack(args...), customValues)
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message together with a correlation id from context if fatal level is enabled.
 // Arguments are handled in the manner of [fmt.Sprint].
-func (l GeneralLogger) FatalCtx(context context.Context, args ...any) {
+func (l GeneralLogger) FatalCtx(context context.Context, args ...any) error {
 	if l.fatalEnabled {
 		l.writeWithCtx(common.FATAL_SEVERITY, context, l.determineMessageWithCallstack(args...))
 	}
+	return errors.New(fmt.Sprint(args...))
 }
 
 // Logs a message derived from format if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) Fatalf(format string, args ...any) {
+func (l GeneralLogger) Fatalf(format string, args ...any) error {
 	if l.fatalEnabled {
 		l.write(common.FATAL_SEVERITY, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) FatalWithCorrelationf(correlationId string, format string, args ...any) {
+func (l GeneralLogger) FatalWithCorrelationf(correlationId string, format string, args ...any) error {
 	if l.fatalEnabled {
 		l.writeWithCorrelation(common.FATAL_SEVERITY, correlationId, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with custom values if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) FatalCustomf(customValues map[string]any, format string, args ...any) {
+func (l GeneralLogger) FatalCustomf(customValues map[string]any, format string, args ...any) error {
 	if l.fatalEnabled {
 		l.writeCustom(common.FATAL_SEVERITY, l.determineFormattedMessageWithCallstack(format, args...), customValues)
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id from context if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l GeneralLogger) FatalCtxf(context context.Context, format string, args ...any) {
+func (l GeneralLogger) FatalCtxf(context context.Context, format string, args ...any) error {
 	if l.fatalEnabled {
 		l.writeWithCtx(common.FATAL_SEVERITY, context, l.determineFormattedMessageWithCallstack(format, args...))
 	}
+	return fmt.Errorf(format, args...)
 }
 
 // Logs a message if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)

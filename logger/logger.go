@@ -142,35 +142,35 @@ type Logger interface {
 
 	// Logs a message if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	Error(args ...any)
+	Error(args ...any) error
 
 	// Logs a message together with a correlation id if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	ErrorWithCorrelation(correlationId string, args ...any)
+	ErrorWithCorrelation(correlationId string, args ...any) error
 
 	// Logs a message together with custom values if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	ErrorCustom(customValues map[string]any, args ...any)
+	ErrorCustom(customValues map[string]any, args ...any) error
 
 	// Logs a message together with a correlation id from context if error level is enabled.
 	// Arguments are handled in the manner of [fmt.Sprint].
-	ErrorCtx(context context.Context, args ...any)
+	ErrorCtx(context context.Context, args ...any) error
 
 	// Logs a message derived from format if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	Errorf(format string, args ...any)
+	Errorf(format string, args ...any) error
 
 	// Logs a message derived from format together with a correlation id if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	ErrorWithCorrelationf(correlationId string, format string, args ...any)
+	ErrorWithCorrelationf(correlationId string, format string, args ...any) error
 
 	// Logs a message derived from format together with custom values if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	ErrorCustomf(customValues map[string]any, format string, args ...any)
+	ErrorCustomf(customValues map[string]any, format string, args ...any) error
 
 	// Logs a message derived from format together with a correlation id from context if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	ErrorCtxf(context context.Context, format string, args ...any)
+	ErrorCtxf(context context.Context, format string, args ...any) error
 
 	// Logs a message if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprint].
@@ -206,35 +206,35 @@ type Logger interface {
 
 	// Logs a message if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	Fatal(args ...any)
+	Fatal(args ...any) error
 
 	// Logs a message together with a correlation id if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	FatalWithCorrelation(correlationId string, args ...any)
+	FatalWithCorrelation(correlationId string, args ...any) error
 
 	// Logs a message together with custom values if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprint].
-	FatalCustom(customValues map[string]any, args ...any)
+	FatalCustom(customValues map[string]any, args ...any) error
 
 	// Logs a message together with a correlation id from context if fatal level is enabled.
 	// Arguments are handled in the manner of [fmt.Sprint].
-	FatalCtx(context context.Context, args ...any)
+	FatalCtx(context context.Context, args ...any) error
 
 	// Logs a message derived from format if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	Fatalf(format string, args ...any)
+	Fatalf(format string, args ...any) error
 
 	// Logs a message derived from format together with a correlation id if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalWithCorrelationf(correlationId string, format string, args ...any)
+	FatalWithCorrelationf(correlationId string, format string, args ...any) error
 
 	// Logs a message derived from format together with custom values if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalCustomf(customValues map[string]any, format string, args ...any)
+	FatalCustomf(customValues map[string]any, format string, args ...any) error
 
 	// Logs a message derived from format together with a correlation id from context if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalCtxf(context context.Context, format string, args ...any)
+	FatalCtxf(context context.Context, format string, args ...any) error
 
 	// Logs a message if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprint].
@@ -515,50 +515,50 @@ func WarningCtxWithPanicf(context context.Context, format string, args ...any) {
 
 // Logs a message if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func Error(args ...any) {
-	getLoggers().Error(args...)
+func Error(args ...any) error {
+	return getLoggers().Error(args...)
 }
 
 // Logs a message together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func ErrorWithCorrelation(correlationId string, args ...any) {
-	getLoggers().ErrorWithCorrelation(correlationId, args...)
+func ErrorWithCorrelation(correlationId string, args ...any) error {
+	return getLoggers().ErrorWithCorrelation(correlationId, args...)
 }
 
 // Logs a message together with custom values if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func ErrorCustom(customValues map[string]any, args ...any) {
-	getLoggers().ErrorCustom(customValues, args...)
+func ErrorCustom(customValues map[string]any, args ...any) error {
+	return getLoggers().ErrorCustom(customValues, args...)
 }
 
 // Logs a message together with a correlation id from context if error level is enabled.
 // Arguments are handled in the manner of [fmt.Sprint].
-func ErrorCtx(context context.Context, args ...any) {
-	getLoggers().ErrorCtx(context, args...)
+func ErrorCtx(context context.Context, args ...any) error {
+	return getLoggers().ErrorCtx(context, args...)
 }
 
 // Logs a message derived from format if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func Errorf(format string, args ...any) {
-	getLoggers().Errorf(format, args...)
+func Errorf(format string, args ...any) error {
+	return getLoggers().Errorf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func ErrorWithCorrelationf(correlationId string, format string, args ...any) {
-	getLoggers().ErrorWithCorrelationf(correlationId, format, args...)
+func ErrorWithCorrelationf(correlationId string, format string, args ...any) error {
+	return getLoggers().ErrorWithCorrelationf(correlationId, format, args...)
 }
 
 // Logs a message derived from format together with custom values if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func ErrorCustomf(customValues map[string]any, format string, args ...any) {
-	getLoggers().ErrorCustomf(customValues, format, args...)
+func ErrorCustomf(customValues map[string]any, format string, args ...any) error {
+	return getLoggers().ErrorCustomf(customValues, format, args...)
 }
 
 // Logs a message derived from format together with a correlation id from context if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func ErrorCtxf(context context.Context, format string, args ...any) {
-	getLoggers().ErrorCtxf(context, format, args...)
+func ErrorCtxf(context context.Context, format string, args ...any) error {
+	return getLoggers().ErrorCtxf(context, format, args...)
 }
 
 // Logs a message if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
@@ -611,50 +611,50 @@ func ErrorCtxWithPanicf(context context.Context, format string, args ...any) {
 
 // Logs a message if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func Fatal(args ...any) {
-	getLoggers().Fatal(args...)
+func Fatal(args ...any) error {
+	return getLoggers().Fatal(args...)
 }
 
 // Logs a message together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func FatalWithCorrelation(correlationId string, args ...any) {
-	getLoggers().FatalWithCorrelation(correlationId, args...)
+func FatalWithCorrelation(correlationId string, args ...any) error {
+	return getLoggers().FatalWithCorrelation(correlationId, args...)
 }
 
 // Logs a message together with custom values if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprint].
-func FatalCustom(customValues map[string]any, args ...any) {
-	getLoggers().FatalCustom(customValues, args...)
+func FatalCustom(customValues map[string]any, args ...any) error {
+	return getLoggers().FatalCustom(customValues, args...)
 }
 
 // Logs a message together with a correlation id from context if fatal level is enabled.
 // Arguments are handled in the manner of [fmt.Sprint].
-func FatalCtx(context context.Context, args ...any) {
-	getLoggers().FatalCtx(context, args...)
+func FatalCtx(context context.Context, args ...any) error {
+	return getLoggers().FatalCtx(context, args...)
 }
 
 // Logs a message derived from format if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func Fatalf(format string, args ...any) {
-	getLoggers().Fatalf(format, args...)
+func Fatalf(format string, args ...any) error {
+	return getLoggers().Fatalf(format, args...)
 }
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalWithCorrelationf(correlationId string, format string, args ...any) {
-	getLoggers().FatalWithCorrelationf(correlationId, format, args...)
+func FatalWithCorrelationf(correlationId string, format string, args ...any) error {
+	return getLoggers().FatalWithCorrelationf(correlationId, format, args...)
 }
 
 // Logs a message derived from format together with custom values if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalCustomf(customValues map[string]any, format string, args ...any) {
-	getLoggers().FatalCustomf(customValues, format, args...)
+func FatalCustomf(customValues map[string]any, format string, args ...any) error {
+	return getLoggers().FatalCustomf(customValues, format, args...)
 }
 
 // Logs a message derived from format together with a correlation id from context if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalCtxf(context context.Context, format string, args ...any) {
-	getLoggers().FatalCtxf(context, format, args...)
+func FatalCtxf(context context.Context, format string, args ...any) error {
+	return getLoggers().FatalCtxf(context, format, args...)
 }
 
 // Logs a message if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)

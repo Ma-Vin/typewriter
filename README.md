@@ -40,6 +40,8 @@ Arguments are handled in the manner of `fmt.Sprint`/`fmt.Sprintf`
 
 In addition, there exists an indicator if the severity is enabled or not.
 
+The `error` and `fatal` variants without `panic` and `exit` return an `error` interface with log message at `Error()`.
+
 ### Configuration
 
 Configuration is currently possible via environment variables or an properties file.

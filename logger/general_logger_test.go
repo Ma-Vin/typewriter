@@ -761,7 +761,10 @@ func TestWarningCtxWithPanicfInactiveGeneralLogger(t *testing.T) {
 func TestErrorGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.Error("Test", "Message")
+	err := testGeneralLogger.Error("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	testutil.AssertEquals("2TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "error: content[0]")
@@ -771,7 +774,10 @@ func TestErrorGeneralLogger(t *testing.T) {
 func TestErrorInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.Error("Test", "Message")
+	err := testGeneralLogger.Error("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -780,7 +786,10 @@ func TestErrorInactiveGeneralLogger(t *testing.T) {
 func TestErrorWithCorrelationGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.ErrorWithCorrelation("1234", "Test", "Message")
+	err := testGeneralLogger.ErrorWithCorrelation("1234", "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorWithCorrelation: len(content)")
 	testutil.AssertEquals("21234TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "ErrorWithCorrelation: content[0]")
@@ -790,7 +799,10 @@ func TestErrorWithCorrelationGeneralLogger(t *testing.T) {
 func TestErrorWithCorrelationInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorWithCorrelation("1234", "Test", "Message")
+	err := testGeneralLogger.ErrorWithCorrelation("1234", "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorWithCorrelation: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -809,7 +821,10 @@ func TestErrorCustomGeneralLogger(t *testing.T) {
 func TestErrorCustomInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorCustom(map[string]any{"test": 123}, "Test", "Message")
+	err := testGeneralLogger.ErrorCustom(map[string]any{"test": 123}, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -818,7 +833,10 @@ func TestErrorCustomInactiveGeneralLogger(t *testing.T) {
 func TestErrorCtxGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.ErrorCtx(testDummyContext, "Test", "Message")
+	err := testGeneralLogger.ErrorCtx(testDummyContext, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorCtx: len(content)")
 	testutil.AssertEquals("21234TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "ErrorCtx: content[0]")
@@ -828,7 +846,10 @@ func TestErrorCtxGeneralLogger(t *testing.T) {
 func TestErrorCtxInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorCtx(testDummyContext, "Test", "Message")
+	err := testGeneralLogger.ErrorCtx(testDummyContext, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorCtx: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -837,7 +858,10 @@ func TestErrorCtxInactiveGeneralLogger(t *testing.T) {
 func TestErrorfGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.Errorf("Test %s", "Message")
+	err := testGeneralLogger.Errorf("Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	testutil.AssertEquals("2Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "error: content[0]")
@@ -847,7 +871,10 @@ func TestErrorfGeneralLogger(t *testing.T) {
 func TestErrorfInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.Errorf("Test %s", "Message")
+	err := testGeneralLogger.Errorf("Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -856,7 +883,10 @@ func TestErrorfInactiveGeneralLogger(t *testing.T) {
 func TestErrorfWithCorrelationGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.ErrorWithCorrelationf("1234", "Test %s", "Message")
+	err := testGeneralLogger.ErrorWithCorrelationf("1234", "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorWithCorrelation: len(content)")
 	testutil.AssertEquals("21234Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "ErrorWithCorrelation: content[0]")
@@ -866,7 +896,10 @@ func TestErrorfWithCorrelationGeneralLogger(t *testing.T) {
 func TestErrorfWithCorrelationInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorWithCorrelationf("1234", "Test %s", "Message")
+	err := testGeneralLogger.ErrorWithCorrelationf("1234", "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorWithCorrelation: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -875,7 +908,10 @@ func TestErrorfWithCorrelationInactiveGeneralLogger(t *testing.T) {
 func TestErrorfCustomGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.ErrorCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+	err := testGeneralLogger.ErrorCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	testutil.AssertEquals("2 map[test:123]Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "error: content[0]")
@@ -885,7 +921,10 @@ func TestErrorfCustomGeneralLogger(t *testing.T) {
 func TestErrorfCustomInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+	err := testGeneralLogger.ErrorCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 }
@@ -893,7 +932,10 @@ func TestErrorfCustomInactiveGeneralLogger(t *testing.T) {
 func TestErrorCtxfGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
-	testGeneralLogger.ErrorCtxf(testDummyContext, "Test %s", "Message")
+	err := testGeneralLogger.ErrorCtxf(testDummyContext, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorCtxf: len(content)")
 	testutil.AssertEquals("21234Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "ErrorCtxf: content[0]")
@@ -903,7 +945,10 @@ func TestErrorCtxfGeneralLogger(t *testing.T) {
 func TestErrorCtxfInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.ErrorCtxf(testDummyContext, "Test %s", "Message")
+	err := testGeneralLogger.ErrorCtxf(testDummyContext, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "ErrorCtxf: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1065,12 +1110,15 @@ func TestErrorGeneralLoggerActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Error("Test", errors.New("Message"))
+	err := testGeneralLogger.Error("Test", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	expectedMessage := fmt.Sprintln("2TestMessage") + "error parameter detected at function github.com/ma-vin/typewriter/logger.TestErrorGeneralLoggerActiveCallstack file"
 	testutil.AssertHasPrefix(expectedMessage, (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Error: prefix content[0]")
-	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1068", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Error: contains content[0]")
+	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1113", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Error: contains content[0]")
 	assertPanicAndExitMockNotActivated(t)
 }
 
@@ -1078,7 +1126,10 @@ func TestErrorGeneralLoggerInactiveCallstack(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = false
-	testGeneralLogger.Error("Test", errors.New("Message"))
+	err := testGeneralLogger.Error("Test", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	testutil.AssertEquals("2TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Error: content[0]")
@@ -1089,7 +1140,10 @@ func TestErrorGeneralLoggerActiveCallstackButNoError(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Error("Test", "Message")
+	err := testGeneralLogger.Error("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Error: len(content)")
 	testutil.AssertEquals("2TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Error: content[0]")
@@ -1100,12 +1154,15 @@ func TestErrorfGeneralLoggerActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Errorf("Test %v", errors.New("Message"))
+	err := testGeneralLogger.Errorf("Test %v", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Errorf: len(content)")
 	expectedMessage := fmt.Sprintln("2Test Message") + "error parameter detected at function github.com/ma-vin/typewriter/logger.TestErrorfGeneralLoggerActiveCallstack file"
 	testutil.AssertHasPrefix(expectedMessage, (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Errorf: prefix content[0]")
-	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1103", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Errorf: contains content[0]")
+	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1157", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Errorf: contains content[0]")
 	assertPanicAndExitMockNotActivated(t)
 }
 
@@ -1113,7 +1170,10 @@ func TestErrorfGeneralLoggerInActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = false
-	testGeneralLogger.Errorf("Test %v", errors.New("Message"))
+	err := testGeneralLogger.Errorf("Test %v", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Errorf: len(content)")
 	testutil.AssertEquals("2Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Errorf: content[0]")
@@ -1123,7 +1183,10 @@ func TestErrorfGeneralLoggerActiveCallstackButNoError(t *testing.T) {
 	initTestGeneralLogger("ERROR")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Errorf("Test %v", "Message")
+	err := testGeneralLogger.Errorf("Test %v", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Errorf: len(content)")
 	testutil.AssertEquals("2Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Errorf: content[0]")
@@ -1133,7 +1196,10 @@ func TestErrorfGeneralLoggerActiveCallstackButNoError(t *testing.T) {
 func TestFatalGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.Fatal("Test", "Message")
+	err := testGeneralLogger.Fatal("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "fatal: content[0]")
@@ -1143,7 +1209,10 @@ func TestFatalGeneralLogger(t *testing.T) {
 func TestFatalInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.Fatal("Test", "Message")
+	err := testGeneralLogger.Fatal("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1152,7 +1221,10 @@ func TestFatalInactiveGeneralLogger(t *testing.T) {
 func TestFatalWithCorrelationGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalWithCorrelation("1234", "Test", "Message")
+	err := testGeneralLogger.FatalWithCorrelation("1234", "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalWithCorrelation: len(content)")
 	testutil.AssertEquals("11234TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "FatalWithCorrelation: content[0]")
@@ -1162,7 +1234,10 @@ func TestFatalWithCorrelationGeneralLogger(t *testing.T) {
 func TestFatalWithCorrelationInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalWithCorrelation("1234", "Test", "Message")
+	err := testGeneralLogger.FatalWithCorrelation("1234", "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalWithCorrelation: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1171,7 +1246,10 @@ func TestFatalWithCorrelationInactiveGeneralLogger(t *testing.T) {
 func TestFatalCustomGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalCustom(map[string]any{"test": 123}, "Test", "Message")
+	err := testGeneralLogger.FatalCustom(map[string]any{"test": 123}, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1 map[test:123]TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "fatal: content[0]")
@@ -1181,7 +1259,10 @@ func TestFatalCustomGeneralLogger(t *testing.T) {
 func TestFatalCustomInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalCustom(map[string]any{"test": 123}, "Test", "Message")
+	err := testGeneralLogger.FatalCustom(map[string]any{"test": 123}, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1190,7 +1271,10 @@ func TestFatalCustomInactiveGeneralLogger(t *testing.T) {
 func TestFatalCtxGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalCtx(testDummyContext, "Test", "Message")
+	err := testGeneralLogger.FatalCtx(testDummyContext, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalCtx: len(content)")
 	testutil.AssertEquals("11234TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "FatalCtx: content[0]")
@@ -1200,7 +1284,10 @@ func TestFatalCtxGeneralLogger(t *testing.T) {
 func TestFatalCtxInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalCtx(testDummyContext, "Test", "Message")
+	err := testGeneralLogger.FatalCtx(testDummyContext, "Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalCtx: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1209,7 +1296,10 @@ func TestFatalCtxInactiveGeneralLogger(t *testing.T) {
 func TestFatalfGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.Fatalf("Test %s", "Message")
+	err := testGeneralLogger.Fatalf("Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "fatal: content[0]")
@@ -1219,7 +1309,10 @@ func TestFatalfGeneralLogger(t *testing.T) {
 func TestFatalfInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.Fatalf("Test %s", "Message")
+	err := testGeneralLogger.Fatalf("Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1228,7 +1321,10 @@ func TestFatalfInactiveGeneralLogger(t *testing.T) {
 func TestFatalfWithCorrelationGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalWithCorrelationf("1234", "Test %s", "Message")
+	err := testGeneralLogger.FatalWithCorrelationf("1234", "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalWithCorrelation: len(content)")
 	testutil.AssertEquals("11234Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "FatalWithCorrelation: content[0]")
@@ -1238,7 +1334,10 @@ func TestFatalfWithCorrelationGeneralLogger(t *testing.T) {
 func TestFatalfWithCorrelationInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalWithCorrelationf("1234", "Test %s", "Message")
+	err := testGeneralLogger.FatalWithCorrelationf("1234", "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalWithCorrelation: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1247,7 +1346,10 @@ func TestFatalfWithCorrelationInactiveGeneralLogger(t *testing.T) {
 func TestFatalfCustomGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+	err := testGeneralLogger.FatalCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1 map[test:123]Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "fatal: content[0]")
@@ -1257,7 +1359,10 @@ func TestFatalfCustomGeneralLogger(t *testing.T) {
 func TestFatalfCustomInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+	err := testGeneralLogger.FatalCustomf(map[string]any{"test": 123}, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1266,7 +1371,10 @@ func TestFatalfCustomInactiveGeneralLogger(t *testing.T) {
 func TestFatalCtxfGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
-	testGeneralLogger.FatalCtxf(testDummyContext, "Test %s", "Message")
+	err := testGeneralLogger.FatalCtxf(testDummyContext, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalCtxf: len(content)")
 	testutil.AssertEquals("11234Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "FatalCtxf: content[0]")
@@ -1276,7 +1384,10 @@ func TestFatalCtxfGeneralLogger(t *testing.T) {
 func TestFatalCtxfInactiveGeneralLogger(t *testing.T) {
 	initTestGeneralLogger("OFF")
 
-	testGeneralLogger.FatalCtxf(testDummyContext, "Test %s", "Message")
+	err := testGeneralLogger.FatalCtxf(testDummyContext, "Test %s", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(0, len(*testGeneralLoggerAppender.(TestAppender).content), t, "FatalCtxf: len(content)")
 	assertPanicAndExitMockNotActivated(t)
@@ -1590,12 +1701,15 @@ func TestFatalGeneralLoggerActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Fatal("Test", errors.New("Message"))
+	err := testGeneralLogger.Fatal("Test", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	expectedMessage := fmt.Sprintln("1TestMessage") + "error parameter detected at function github.com/ma-vin/typewriter/logger.TestFatalGeneralLoggerActiveCallstack file"
 	testutil.AssertHasPrefix(expectedMessage, (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatal: prefix content[0]")
-	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1593", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatal: contains content[0]")
+	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1704", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatal: contains content[0]")
 	assertPanicAndExitMockNotActivated(t)
 }
 
@@ -1603,7 +1717,10 @@ func TestFatalGeneralLoggerInactiveCallstack(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = false
-	testGeneralLogger.Fatal("Test", errors.New("Message"))
+	err := testGeneralLogger.Fatal("Test", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatal: content[0]")
@@ -1614,7 +1731,10 @@ func TestFatalGeneralLoggerActiveCallstackButNoError(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Fatal("Test", "Message")
+	err := testGeneralLogger.Fatal("Test", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("TestMessage", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatal: len(content)")
 	testutil.AssertEquals("1TestMessage", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatal: content[0]")
@@ -1625,12 +1745,15 @@ func TestFatalfGeneralLoggerActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Fatalf("Test %v", errors.New("Message"))
+	err := testGeneralLogger.Fatalf("Test %v", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatalf: len(content)")
 	expectedMessage := fmt.Sprintln("1Test Message") + "error parameter detected at function github.com/ma-vin/typewriter/logger.TestFatalfGeneralLoggerActiveCallstack file"
 	testutil.AssertHasPrefix(expectedMessage, (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatalf: prefix content[0]")
-	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1628", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatalf: contains content[0]")
+	testutil.AssertContains("typewriter/logger/general_logger_test.go line 1748", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatalf: contains content[0]")
 	assertPanicAndExitMockNotActivated(t)
 }
 
@@ -1638,7 +1761,10 @@ func TestFatalfGeneralLoggerInActiveCallstack(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = false
-	testGeneralLogger.Fatalf("Test %v", errors.New("Message"))
+	err := testGeneralLogger.Fatalf("Test %v", errors.New("Message"))
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatalf: len(content)")
 	testutil.AssertEquals("1Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatalf: content[0]")
@@ -1648,7 +1774,10 @@ func TestFatalfGeneralLoggerActiveCallstackButNoError(t *testing.T) {
 	initTestGeneralLogger("FATAL")
 
 	testGeneralLogger.withErrorCallStack = true
-	testGeneralLogger.Fatalf("Test %v", "Message")
+	err := testGeneralLogger.Fatalf("Test %v", "Message")
+
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("Test Message", err.Error(), t, "err.Error()")
 
 	testutil.AssertEquals(1, len(*testGeneralLoggerAppender.(TestAppender).content), t, "Fatalf: len(content)")
 	testutil.AssertEquals("1Test Message", (*testGeneralLoggerAppender.(TestAppender).content)[0], t, "Fatalf: content[0]")

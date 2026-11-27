@@ -2109,128 +2109,160 @@ func TestMainLoggerViaCommonInactiveErrorCtxf(t *testing.T) {
 func TestMainLoggerOnlyCommonError(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.Error("error test message")
+	err := mainLogger.Error("error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "Error", "2error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveError(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.Error("error test message")
+	err := mainLogger.Error("error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "Error")
 }
 
 func TestMainLoggerOnlyCommonErrorWithCorrelation(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorWithCorrelation("1234", "error test message")
+	err := mainLogger.ErrorWithCorrelation("1234", "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorWithCorrelation", "21234error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorWithCorrelation(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorWithCorrelation("1234", "error test message")
+	err := mainLogger.ErrorWithCorrelation("1234", "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorWithCorrelation")
 }
 
 func TestMainLoggerOnlyCommonErrorCustom(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorCustom(map[string]any{"test": 123}, "error test message")
+	err := mainLogger.ErrorCustom(map[string]any{"test": 123}, "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorCustom", "2 map[test:123]error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorCustom(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorCustom(map[string]any{"test": 123}, "error test message")
+	err := mainLogger.ErrorCustom(map[string]any{"test": 123}, "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorCustom")
 }
 
 func TestMainLoggerOnlyCommonErrorCtx(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorCtx(testDummyContext, "error test message")
+	err := mainLogger.ErrorCtx(testDummyContext, "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorCtx", "21234error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorCtx(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorCtx(testDummyContext, "error test message")
+	err := mainLogger.ErrorCtx(testDummyContext, "error test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorWithCorErrorCtxelation")
 }
 
 func TestMainLoggerOnlyCommonErrorf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.Errorf("error test %s", "message")
+	err := mainLogger.Errorf("error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "Errorf", "2error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.Errorf("error test %s", "message")
+	err := mainLogger.Errorf("error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "Errorf")
 }
 
 func TestMainLoggerOnlyCommonErrorWithCorrelationf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorWithCorrelationf("1234", "error test %s", "message")
+	err := mainLogger.ErrorWithCorrelationf("1234", "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorWithCorrelationf", "21234error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorWithCorrelationf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorWithCorrelationf("1234", "error test %s", "message")
+	err := mainLogger.ErrorWithCorrelationf("1234", "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorWithCorrelationf")
 }
 
 func TestMainLoggerOnlyCommonErrorCustomf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorCustomf(map[string]any{"test": 123}, "error test %s", "message")
+	err := mainLogger.ErrorCustomf(map[string]any{"test": 123}, "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorCustomf", "2 map[test:123]error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorCustomf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorCustomf(map[string]any{"test": 123}, "error test %s", "message")
+	err := mainLogger.ErrorCustomf(map[string]any{"test": 123}, "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorCustomf")
 }
 
 func TestMainLoggerOnlyCommonErrorCtxf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("ERROR")
 
-	mainLogger.ErrorCtxf(testDummyContext, "error test %s", "message")
+	err := mainLogger.ErrorCtxf(testDummyContext, "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "ErrorCtxf", "21234error test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveErrorCtxf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.ErrorCtxf(testDummyContext, "error test %s", "message")
+	err := mainLogger.ErrorCtxf(testDummyContext, "error test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("error test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "ErrorCtxf")
 }
 
@@ -2645,128 +2677,160 @@ func TestMainLoggerViaCommonInactiveFatalCtxf(t *testing.T) {
 func TestMainLoggerOnlyCommonFatal(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.Fatal("fatal test message")
+	err := mainLogger.Fatal("fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "Fatal", "1fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatal(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.Fatal("fatal test message")
+	err := mainLogger.Fatal("fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "Fatal")
 }
 
 func TestMainLoggerOnlyCommonFatalWithCorrelation(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalWithCorrelation("1234", "fatal test message")
+	err := mainLogger.FatalWithCorrelation("1234", "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalWithCorrelation", "11234fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalWithCorrelation(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalWithCorrelation("1234", "fatal test message")
+	err := mainLogger.FatalWithCorrelation("1234", "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalWithCorrelation")
 }
 
 func TestMainLoggerOnlyCommonFatalCustom(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalCustom(map[string]any{"test": 123}, "fatal test message")
+	err := mainLogger.FatalCustom(map[string]any{"test": 123}, "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalCustom", "1 map[test:123]fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalCustom(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalCustom(map[string]any{"test": 123}, "fatal test message")
+	err := mainLogger.FatalCustom(map[string]any{"test": 123}, "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalCustom")
 }
 
 func TestMainLoggerOnlyCommonFatalCtx(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalCtx(testDummyContext, "fatal test message")
+	err := mainLogger.FatalCtx(testDummyContext, "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalCtx", "11234fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalCtx(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalCtx(testDummyContext, "fatal test message")
+	err := mainLogger.FatalCtx(testDummyContext, "fatal test message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalCtx")
 }
 
 func TestMainLoggerOnlyCommonFatalf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.Fatalf("fatal test %s", "message")
+	err := mainLogger.Fatalf("fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "Fatalf", "1fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.Fatalf("fatal test %s", "message")
+	err := mainLogger.Fatalf("fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "Fatalf")
 }
 
 func TestMainLoggerOnlyCommonFatalWithCorrelationf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalWithCorrelationf("1234", "fatal test %s", "message")
+	err := mainLogger.FatalWithCorrelationf("1234", "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalWithCorrelationf", "11234fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalWithCorrelationf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalWithCorrelationf("1234", "fatal test %s", "message")
+	err := mainLogger.FatalWithCorrelationf("1234", "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalWithCorrelationf")
 }
 
 func TestMainLoggerOnlyCommonFatalCustomf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalCustomf(map[string]any{"test": 123}, "fatal test %s", "message")
+	err := mainLogger.FatalCustomf(map[string]any{"test": 123}, "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalCustomf", "1 map[test:123]fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalCustomf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalCustomf(map[string]any{"test": 123}, "fatal test %s", "message")
+	err := mainLogger.FatalCustomf(map[string]any{"test": 123}, "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalCustomf")
 }
 
 func TestMainLoggerOnlyCommonFatalCtxf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("FATAL")
 
-	mainLogger.FatalCtxf(testDummyContext, "fatal test %s", "message")
+	err := mainLogger.FatalCtxf(testDummyContext, "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertMessageViaCommon(t, "FatalCtxf", "11234fatal test message")
 }
 
 func TestMainLoggerOnlyCommonInactiveFatalCtxf(t *testing.T) {
 	initMainLoggerOnlyCommonTest("OFF")
 
-	mainLogger.FatalCtxf(testDummyContext, "fatal test %s", "message")
+	err := mainLogger.FatalCtxf(testDummyContext, "fatal test %s", "message")
 
+	testutil.AssertNotNil(err, t, "err")
+	testutil.AssertEquals("fatal test message", err.Error(), t, "err.Error()")
 	assertNoMessage(t, "FatalCtxf")
 }
 
