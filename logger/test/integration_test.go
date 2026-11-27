@@ -63,6 +63,7 @@ func TestFileAppenderCronRenameLongRun(t *testing.T) {
 		for fileScanner.Scan() {
 			lineCountPerFile++
 		}
+		testutil.AssertNil(fileScanner.Err(), t, "fileScanner.Err()")
 		testutil.AssertTrue(lineCountPerFile > 0, t, "lineCount positive at "+filePath)
 		lineCount += lineCountPerFile
 	}
