@@ -70,7 +70,11 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${{ secrets.UPLOAD_GITHUB_PAT }}" \
             https://api.github.com/repos/${GITHUB_REPOSITORY}/releases \
-            -d "{\"tag_name\":\"${VERSION_NAME}\",\"target_commitish\":\"${GITHUB_REF_NAME}\",\"name\":\"${VERSION_NAME}\",\"body\":\"${RELEASE_BODY}\",\"draft\":false,\"prerelease\":false,\"generate_release_notes\":false}"
+            -d "$(jq -n \
+              --arg tag_name "${VERSION_NAME}" \
+              --arg target_commitish "${GITHUB_REF_NAME}" \
+              --arg body "${RELEASE_BODY}" \
+              '{tag_name: $tag_name, target_commitish: $target_commitish, name: $tag_name, body: $body, draft: false, prerelease: false, generate_release_notes: false}')"
           )
           
           RELEASE_ID=$(echo "${RELEASE_TAG}" | grep -oPm1 '(?<="id": ).*(?=,)')
