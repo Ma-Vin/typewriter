@@ -593,7 +593,7 @@ func ErrorWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func ErrorWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func ErrorWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	getLoggers().ErrorWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -641,7 +641,7 @@ func Fatalf(format string, args ...any) error {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalWithCorrelationf(correlationId string, format string, args ...any) error {
+func FatalWithCorrelationf(correlationId, format string, args ...any) error {
 	return getLoggers().FatalWithCorrelationf(correlationId, format, args...)
 }
 
@@ -689,7 +689,7 @@ func FatalWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func FatalWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	getLoggers().FatalWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -737,7 +737,7 @@ func FatalWithExitf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled and calls [os.Exit](1) (independent if fatal level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func FatalWithCorrelationAndExitf(correlationId string, format string, args ...any) {
+func FatalWithCorrelationAndExitf(correlationId, format string, args ...any) {
 	getLoggers().FatalWithCorrelationAndExitf(correlationId, format, args...)
 }
 

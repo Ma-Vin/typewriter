@@ -100,7 +100,7 @@ func (l MainLogger) Debugf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if debug level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) DebugWithCorrelationf(correlationId string, format string, args ...any) {
+func (l MainLogger) DebugWithCorrelationf(correlationId, format string, args ...any) {
 	l.determineLogger().DebugWithCorrelationf(correlationId, format, args...)
 }
 
@@ -148,7 +148,7 @@ func (l MainLogger) Informationf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if information level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) InformationWithCorrelationf(correlationId string, format string, args ...any) {
+func (l MainLogger) InformationWithCorrelationf(correlationId, format string, args ...any) {
 	l.determineLogger().InformationWithCorrelationf(correlationId, format, args...)
 }
 
@@ -196,7 +196,7 @@ func (l MainLogger) Warningf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if warning level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) WarningWithCorrelationf(correlationId string, format string, args ...any) {
+func (l MainLogger) WarningWithCorrelationf(correlationId, format string, args ...any) {
 	l.determineLogger().WarningWithCorrelationf(correlationId, format, args...)
 }
 
@@ -244,7 +244,7 @@ func (l MainLogger) WarningWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if warning level is enabled and calls built-in function panic to stop current goroutine (independent if warning level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) WarningWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func (l MainLogger) WarningWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	l.determineLogger().WarningWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -292,7 +292,7 @@ func (l MainLogger) Errorf(format string, args ...any) error {
 
 // Logs a message derived from format together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) ErrorWithCorrelationf(correlationId string, format string, args ...any) error {
+func (l MainLogger) ErrorWithCorrelationf(correlationId, format string, args ...any) error {
 	return l.determineLogger().ErrorWithCorrelationf(correlationId, format, args...)
 }
 
@@ -340,7 +340,7 @@ func (l MainLogger) ErrorWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) ErrorWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func (l MainLogger) ErrorWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	l.determineLogger().ErrorWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -388,7 +388,7 @@ func (l MainLogger) Fatalf(format string, args ...any) error {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) FatalWithCorrelationf(correlationId string, format string, args ...any) error {
+func (l MainLogger) FatalWithCorrelationf(correlationId, format string, args ...any) error {
 	return l.determineLogger().FatalWithCorrelationf(correlationId, format, args...)
 }
 
@@ -436,7 +436,7 @@ func (l MainLogger) FatalWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) FatalWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func (l MainLogger) FatalWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	l.determineLogger().FatalWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -494,7 +494,7 @@ func (l MainLogger) FatalWithExitf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if fatal level is enabled and calls [os.Exit](1) (independent if fatal level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func (l MainLogger) FatalWithCorrelationAndExitf(correlationId string, format string, args ...any) {
+func (l MainLogger) FatalWithCorrelationAndExitf(correlationId, format string, args ...any) {
 	relevantLogger := l.determineLogger()
 	l.closeOtherAppender(relevantLogger)
 	relevantLogger.FatalWithCorrelationAndExitf(correlationId, format, args...)

@@ -198,7 +198,7 @@ func TestEnableOffSeverityLoggerOnlyCommon(t *testing.T) {
 	assertLoggerEnabled(t, false, false, false, false, false)
 }
 
-func assertLoggerEnabled(t *testing.T, isDebug bool, isInfo bool, isWarn bool, isError bool, isFatal bool) {
+func assertLoggerEnabled(t *testing.T, isDebug, isInfo, isWarn, isError, isFatal bool) {
 	testutil.AssertEquals(isDebug, IsDebugEnabled(), t, "IsDebugEnabled")
 	testutil.AssertEquals(isInfo, IsInformationEnabled(), t, "IsInformationEnabled")
 	testutil.AssertEquals(isWarn, IsWarningEnabled(), t, "IsWarningEnabled")

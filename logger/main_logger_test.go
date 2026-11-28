@@ -21,7 +21,7 @@ func clearMainLoggerTestEnv() {
 	os.Unsetenv(config.DEFAULT_LOG_LEVEL_PROPERTY_NAME + "_LOGGER")
 }
 
-func initMainLoggerTest(envCommonLogLevel string, envPackageLogLevel string, packageName string, isFullQualified bool) {
+func initMainLoggerTest(envCommonLogLevel, envPackageLogLevel, packageName string, isFullQualified bool) {
 	clearMainLoggerTestEnv()
 
 	*testMainGeneralLoggerAppender.(TestAppender).content = []string{}
@@ -3256,38 +3256,38 @@ func TestMainLoggerOnlyCommonFatalWithExit(t *testing.T) {
 //
 // -------------------
 
-func assertMessageViaPackage(t *testing.T, methodName string, message string) {
+func assertMessageViaPackage(t *testing.T, methodName, message string) {
 	assertMessage(t, methodName, &testMainPackageLoggerAppender, &testMainGeneralLoggerAppender, "package", "common", message)
 	assertPanicAndExitMockNotActivated(t)
 }
 
-func assertMessageViaCommon(t *testing.T, methodName string, message string) {
+func assertMessageViaCommon(t *testing.T, methodName, message string) {
 	assertMessage(t, methodName, &testMainGeneralLoggerAppender, &testMainPackageLoggerAppender, "common", "package", message)
 	assertPanicAndExitMockNotActivated(t)
 }
 
-func assertMessageWithPanic(t *testing.T, methodName string, message string, panicMessage string) {
+func assertMessageWithPanic(t *testing.T, methodName, message, panicMessage string) {
 	assertMessage(t, methodName, &testMainGeneralLoggerAppender, &testMainPackageLoggerAppender, "common", "package", message)
 	assertPanicMockActivated(panicMessage, t)
 }
 
-func assertMessageWithExit(t *testing.T, methodName string, message string) {
+func assertMessageWithExit(t *testing.T, methodName, message string) {
 	assertMessage(t, methodName, &testMainGeneralLoggerAppender, &testMainPackageLoggerAppender, "common", "package", message)
 	assertExitMockActivated(t)
 }
 
-func assertMessageViaPackageWithExit(t *testing.T, methodName string, message string) {
+func assertMessageViaPackageWithExit(t *testing.T, methodName, message string) {
 	assertMessage(t, methodName, &testMainPackageLoggerAppender, &testMainGeneralLoggerAppender, "package", "common", message)
 	assertExitMockActivated(t)
 }
 
-func assertMessage(t *testing.T, methodName string, appenderWithMessage *appender.Appender, appenderWithoutMessage *appender.Appender, withMessageName string, withoutMessageName string, message string) {
+func assertMessage(t *testing.T, methodName string, appenderWithMessage, appenderWithoutMessage *appender.Appender, withMessageName, withoutMessageName, message string) {
 	testutil.AssertEquals(1, len(*(*appenderWithMessage).(TestAppender).content), t, withMessageName+" "+methodName+": len(content)")
 	testutil.AssertEquals(0, len(*(*appenderWithoutMessage).(TestAppender).content), t, withoutMessageName+" "+methodName+": len(content)")
 	testutil.AssertEquals(message, (*(*appenderWithMessage).(TestAppender).content)[0], t, withMessageName+" "+methodName+": content[0]")
 }
 
-func assertNoMessageWithPanic(t *testing.T, methodName string, panicMessage string) {
+func assertNoMessageWithPanic(t *testing.T, methodName, panicMessage string) {
 	assertNoMessage(t, methodName)
 	assertPanicMockActivated(panicMessage, t)
 }
@@ -3302,7 +3302,7 @@ func assertNoMessage(t *testing.T, methodName string) {
 	testutil.AssertEquals(0, len(*testMainPackageLoggerAppender.(TestAppender).content), t, "package  "+methodName+": len(content)")
 }
 
-func assertEnabled(t *testing.T, isDebug bool, isInfo bool, isWarn bool, isError bool, isFatal bool) {
+func assertEnabled(t *testing.T, isDebug, isInfo, isWarn, isError, isFatal bool) {
 	testutil.AssertEquals(isDebug, mainLogger.IsDebugEnabled(), t, "IsDebugEnabled")
 	testutil.AssertEquals(isInfo, mainLogger.IsInformationEnabled(), t, "IsInformationEnabled")
 	testutil.AssertEquals(isWarn, mainLogger.IsWarningEnabled(), t, "IsWarningEnabled")
