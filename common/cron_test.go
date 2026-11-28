@@ -10,7 +10,7 @@ import (
 
 var cronCrontabTestTime = time.Date(2025, time.March, 1, 16, 10, 20, 30, time.UTC)
 
-func checkSliceValues(length int, startValue int, increment int, slice *[]int, t *testing.T, objectName string) {
+func checkSliceValues(length, startValue, increment int, slice *[]int, t *testing.T, objectName string) {
 	testutil.AssertEquals(length, len(*slice), t, "len("+objectName+")")
 	value := startValue
 	for i := 0; i < length; i++ {

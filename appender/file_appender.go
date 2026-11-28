@@ -70,7 +70,7 @@ func CreateFileAppenderFromConfig(appenderConfig *config.AppenderConfig, formatt
 }
 
 // gets an existing struct of deduced elements from pathToLogFile or creates a new one
-func getOrCreateDeductionForFile(pathToLogFile *string, file *os.File, cronExpression string, limitByteSize string) (*sync.Mutex, *CronFileRenamer, *SizeFileRenamer) {
+func getOrCreateDeductionForFile(pathToLogFile *string, file *os.File, cronExpression, limitByteSize string) (*sync.Mutex, *CronFileRenamer, *SizeFileRenamer) {
 	for _, fd := range fileDeductions {
 		if *pathToLogFile == *fd.pathToLogFile {
 			return fd.mu, fd.cronRenamer, fd.sizeRenamer

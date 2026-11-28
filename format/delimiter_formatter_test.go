@@ -11,7 +11,7 @@ import (
 	"github.com/ma-vin/typewriter/config"
 )
 
-func createDelimiterFormatterForTest(withSequence bool, withAnsiColor bool, envNamesToLog []string) Formatter {
+func createDelimiterFormatterForTest(withSequence, withAnsiColor bool, envNamesToLog []string) Formatter {
 	common.InitSequenceCounter()
 	var config config.FormatterConfig = config.DelimiterFormatterConfig{
 		Common: createCommonFormatterConfigForTest(

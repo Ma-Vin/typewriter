@@ -34,7 +34,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if debug level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	DebugWithCorrelationf(correlationId string, format string, args ...any)
+	DebugWithCorrelationf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if debug level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -66,7 +66,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if information level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	InformationWithCorrelationf(correlationId string, format string, args ...any)
+	InformationWithCorrelationf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if information level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -98,7 +98,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if warning level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	WarningWithCorrelationf(correlationId string, format string, args ...any)
+	WarningWithCorrelationf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if warning level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -130,7 +130,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if warning level is enabled and calls built-in function panic to stop current goroutine (independent if warning level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	WarningWithCorrelationAndPanicf(correlationId string, format string, args ...any)
+	WarningWithCorrelationAndPanicf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if warning level is enabled and calls built-in function panic to stop current goroutine (independent if warning level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -162,7 +162,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	ErrorWithCorrelationf(correlationId string, format string, args ...any) error
+	ErrorWithCorrelationf(correlationId, format string, args ...any) error
 
 	// Logs a message derived from format together with custom values if error level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -194,7 +194,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	ErrorWithCorrelationAndPanicf(correlationId string, format string, args ...any)
+	ErrorWithCorrelationAndPanicf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if error level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -226,7 +226,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalWithCorrelationf(correlationId string, format string, args ...any) error
+	FatalWithCorrelationf(correlationId, format string, args ...any) error
 
 	// Logs a message derived from format together with custom values if fatal level is enabled
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -258,7 +258,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalWithCorrelationAndPanicf(correlationId string, format string, args ...any)
+	FatalWithCorrelationAndPanicf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if fatal level is enabled and calls built-in function panic to stop current goroutine (independent if error level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -290,7 +290,7 @@ type Logger interface {
 
 	// Logs a message derived from format together with a correlation id if fatal level is enabled and calls [os.Exit](1) (independent if fatal level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
-	FatalWithCorrelationAndExitf(correlationId string, format string, args ...any)
+	FatalWithCorrelationAndExitf(correlationId, format string, args ...any)
 
 	// Logs a message derived from format together with custom values if fatal level is enabled and calls [os.Exit](1) (independent if fatal level is enabled)
 	// Arguments are handled in the manner of [fmt.Sprintf].
@@ -353,7 +353,7 @@ func Debugf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if debug level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func DebugWithCorrelationf(correlationId string, format string, args ...any) {
+func DebugWithCorrelationf(correlationId, format string, args ...any) {
 	getLoggers().DebugWithCorrelationf(correlationId, format, args...)
 }
 
@@ -401,7 +401,7 @@ func Informationf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if information level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func InformationWithCorrelationf(correlationId string, format string, args ...any) {
+func InformationWithCorrelationf(correlationId, format string, args ...any) {
 	getLoggers().InformationWithCorrelationf(correlationId, format, args...)
 }
 
@@ -449,7 +449,7 @@ func Warningf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if warning level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func WarningWithCorrelationf(correlationId string, format string, args ...any) {
+func WarningWithCorrelationf(correlationId, format string, args ...any) {
 	getLoggers().WarningWithCorrelationf(correlationId, format, args...)
 }
 
@@ -497,7 +497,7 @@ func WarningWithPanicf(format string, args ...any) {
 
 // Logs a message derived from format together with a correlation id if warning level is enabled and calls built-in function panic to stop current goroutine (independent if warning level is enabled)
 // Arguments are handled in the manner of [fmt.Sprintf].
-func WarningWithCorrelationAndPanicf(correlationId string, format string, args ...any) {
+func WarningWithCorrelationAndPanicf(correlationId, format string, args ...any) {
 	getLoggers().WarningWithCorrelationAndPanicf(correlationId, format, args...)
 }
 
@@ -545,7 +545,7 @@ func Errorf(format string, args ...any) error {
 
 // Logs a message derived from format together with a correlation id if error level is enabled
 // Arguments are handled in the manner of [fmt.Sprintf].
-func ErrorWithCorrelationf(correlationId string, format string, args ...any) error {
+func ErrorWithCorrelationf(correlationId, format string, args ...any) error {
 	return getLoggers().ErrorWithCorrelationf(correlationId, format, args...)
 }
 

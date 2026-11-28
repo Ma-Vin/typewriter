@@ -16,7 +16,7 @@ func createTemplateFormatterFromConfigForTest(formatterConfig *config.FormatterC
 	return result
 }
 
-func createCommonFormatterConfigForTest(timeLayout string, isSequenceActive bool, withAnsiColor bool, envNamesToLog []string) *config.CommonFormatterConfig {
+func createCommonFormatterConfigForTest(timeLayout string, isSequenceActive, withAnsiColor bool, envNamesToLog []string) *config.CommonFormatterConfig {
 	return &config.CommonFormatterConfig{TimeLayout: timeLayout, IsSequenceActive: isSequenceActive, EnvNamesToLog: envNamesToLog, IsSeverityAnsiColored: withAnsiColor}
 }
 

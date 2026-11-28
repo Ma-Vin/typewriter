@@ -37,11 +37,11 @@ var propertiesFileInitConfigTest initConfigTest = func(t *testing.T) *os.File {
 	return propertiesFile
 }
 
-var envAddValueConfigTest addValueConfigTest = func(targetFile *os.File, key string, value string) {
+var envAddValueConfigTest addValueConfigTest = func(targetFile *os.File, key, value string) {
 	os.Setenv(key, value)
 }
 
-var propertiesFileAddValueConfigTest addValueConfigTest = func(targetFile *os.File, key string, value string) {
+var propertiesFileAddValueConfigTest addValueConfigTest = func(targetFile *os.File, key, value string) {
 	fmt.Fprintln(targetFile, key, "=", value)
 }
 

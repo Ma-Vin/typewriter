@@ -333,7 +333,7 @@ func CreateCrontab(cronExpression string) *Crontab {
 }
 
 // Determines the array representation of a single element of a cron expression with respect to its given lower and upper bounds
-func determineCronElement(cronElementExpression string, lowerBound int, upperBound int, cronRepresentation *[]int) {
+func determineCronElement(cronElementExpression string, lowerBound, upperBound int, cronRepresentation *[]int) {
 	if cronElementExpression == ASTERISK {
 		return
 	}
@@ -357,7 +357,7 @@ func determineCronElement(cronElementExpression string, lowerBound int, upperBou
 }
 
 // Determines the array representation of a single element of a cron interval expression with respect to its given lower and upper bounds
-func determineCronIntervalElement(cronElementExpression *string, lowerBound int, upperBound int, cronRepresentation *[]int) {
+func determineCronIntervalElement(cronElementExpression *string, lowerBound, upperBound int, cronRepresentation *[]int) {
 	interval := strings.Split(*cronElementExpression, CRON_INTERVAL)
 	from := getIntOrDefault(interval[0], lowerBound, true)
 	to, increment := getIntervalBoundAndIncrement(interval[1], upperBound)
@@ -370,7 +370,7 @@ func determineCronIntervalElement(cronElementExpression *string, lowerBound int,
 }
 
 // Determines the array representation of a single element of a cron list expression with respect to its given lower and upper bounds
-func determineCronListElement(cronElementExpression *string, lowerBound int, upperBound int, cronRepresentation *[]int) {
+func determineCronListElement(cronElementExpression *string, lowerBound, upperBound int, cronRepresentation *[]int) {
 	for _, entry := range strings.Split(*cronElementExpression, CRON_LIST) {
 		entryAsInt, err := strconv.Atoi(entry)
 		if err == nil && lowerBound <= entryAsInt && entryAsInt <= upperBound {
@@ -380,7 +380,7 @@ func determineCronListElement(cronElementExpression *string, lowerBound int, upp
 }
 
 // Determines the array representation of a single element of a cron increment expression with respect to its given lower and upper bounds
-func determineCronIncrementElement(cronElementExpression *string, lowerBound int, upperBound int, cronRepresentation *[]int) {
+func determineCronIncrementElement(cronElementExpression *string, lowerBound, upperBound int, cronRepresentation *[]int) {
 	incrementSplit := strings.Split(*cronElementExpression, CRON_INCREMENT)
 	increment := getIntOrDefault(incrementSplit[1], 1, true)
 	if increment != 1 {
@@ -391,7 +391,7 @@ func determineCronIncrementElement(cronElementExpression *string, lowerBound int
 }
 
 // Determines the array representation of a single element of a cron constant expression with respect to its given lower and upper bounds
-func determineCronConstantElement(cronElementExpression *string, lowerBound int, upperBound int, cronRepresentation *[]int) {
+func determineCronConstantElement(cronElementExpression *string, lowerBound, upperBound int, cronRepresentation *[]int) {
 	entryAsInt, err := strconv.Atoi(*cronElementExpression)
 	if err == nil && lowerBound <= entryAsInt && entryAsInt <= upperBound {
 		*cronRepresentation = append(*cronRepresentation, entryAsInt)

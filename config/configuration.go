@@ -618,7 +618,7 @@ func createFormatterConfigEntry(relevantKeyValues *map[string]string, packagePar
 	return nil
 }
 
-func determineStaticEnvNames(relevantKeyValues *map[string]string, envName string, alternativeEnvName string) []string {
+func determineStaticEnvNames(relevantKeyValues *map[string]string, envName, alternativeEnvName string) []string {
 	staticEnvNames, found := (*relevantKeyValues)[envName]
 	notFoundOrEmpty := !found || staticEnvNames == ""
 	if notFoundOrEmpty && !inheritConfig {
@@ -685,7 +685,7 @@ func createTemplateFormatterConfig(relevantKeyValues *map[string]string, commonF
 }
 
 // Checks existence of a key at a given map. If there is none and inheriting is active, the alternative key is check.
-func existsKeyAtMap(source *map[string]string, key string, alternativeKey string) bool {
+func existsKeyAtMap(source *map[string]string, key, alternativeKey string) bool {
 	_, found := (*source)[key]
 	if inheritConfig && !found {
 		_, found = (*source)[alternativeKey]
@@ -859,7 +859,7 @@ func determinePackageFromKey(key string, prefixes ...string) (string, bool) {
 }
 
 // Returns the value from a map for a given key. If there is none, the default will be returned
-func getValueFromMapOrDefault(source *map[string]string, key string, defaultValue string) string {
+func getValueFromMapOrDefault(source *map[string]string, key, defaultValue string) string {
 	value, found := (*source)[key]
 	if found {
 		return value
@@ -868,7 +868,7 @@ func getValueFromMapOrDefault(source *map[string]string, key string, defaultValu
 }
 
 // Returns the value from a map for a given key. If there is none and inheriting is active, the alternative key is check. At least the default will be returned
-func getValueFromMapInheritOrDefault(source *map[string]string, key string, alternativeKey string, defaultValue string) string {
+func getValueFromMapInheritOrDefault(source *map[string]string, key, alternativeKey, defaultValue string) string {
 	if inheritConfig {
 		return getValueFromMapOrDefault(source, key, getValueFromMapOrDefault(source, alternativeKey, defaultValue))
 	}
@@ -885,7 +885,7 @@ func getBoolValueFromMapOrDefault(source *map[string]string, key string, default
 }
 
 // Returns the boolean value from a map for a given key. If there is none and inheriting is active, the alternative key is check. At least the default will be returned
-func getBoolValueFromMapInheritOrDefault(source *map[string]string, key string, alternativeKey string, defaultValue bool) bool {
+func getBoolValueFromMapInheritOrDefault(source *map[string]string, key, alternativeKey string, defaultValue bool) bool {
 	if inheritConfig {
 		return getBoolValueFromMapOrDefault(source, key, getBoolValueFromMapOrDefault(source, alternativeKey, defaultValue))
 	}
@@ -893,7 +893,7 @@ func getBoolValueFromMapInheritOrDefault(source *map[string]string, key string, 
 }
 
 // the same like getValueFromMapInheritOrDefault but with different default values for active sequence indicator
-func getValueFromMapOrDefaultForTemplate(isSequenceActive bool, source *map[string]string, key string, alternativeKey string, defaultValue string, defaultSequenceValue string) string {
+func getValueFromMapOrDefaultForTemplate(isSequenceActive bool, source *map[string]string, key, alternativeKey, defaultValue, defaultSequenceValue string) string {
 	if isSequenceActive {
 		return getValueFromMapInheritOrDefault(source, key, alternativeKey, defaultSequenceValue)
 	} else {

@@ -16,7 +16,7 @@ import (
 
 const testCronExpression = "* * * * *"
 
-func CreateFileAppenderForTest(pathToLogFile string, formatter *format.Formatter, cronExpression string, limitByteSize string) Appender {
+func CreateFileAppenderForTest(pathToLogFile string, formatter *format.Formatter, cronExpression, limitByteSize string) Appender {
 	commonConfig := config.CommonAppenderConfig{}
 	var config config.AppenderConfig = config.FileAppenderConfig{
 		Common:         &commonConfig,
@@ -34,7 +34,7 @@ func createJsonFormatterFromConfigForTest(formatterConfig *config.FormatterConfi
 	return result
 }
 
-func createCommonFormatterConfigForTest(timeLayout string, isSequenceActive bool, withAnsiColor bool, envNamesToLog []string) *config.CommonFormatterConfig {
+func createCommonFormatterConfigForTest(timeLayout string, isSequenceActive, withAnsiColor bool, envNamesToLog []string) *config.CommonFormatterConfig {
 	return &config.CommonFormatterConfig{TimeLayout: timeLayout, IsSequenceActive: isSequenceActive, EnvNamesToLog: envNamesToLog, IsSeverityAnsiColored: withAnsiColor}
 }
 
@@ -260,7 +260,7 @@ func TestFileAppenderClose(t *testing.T) {
 	checkLogFileEntry(logFilePath, "", t)
 }
 
-func checkLogFileEntry(logFilePath string, entry string, t *testing.T) {
+func checkLogFileEntry(logFilePath, entry string, t *testing.T) {
 	checkLogFileEntries(logFilePath, []string{entry}, t)
 }
 

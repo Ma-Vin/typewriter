@@ -167,7 +167,7 @@ func checkNoRenaming(testCase string, t *testing.T, toBeExecutedForTest func()) 
 	}
 }
 
-func checkRenaming(file *os.File, logFileName string, testCase string, expectedNewFileName string, t *testing.T, toBeExecutedForTest func()) {
+func checkRenaming(file *os.File, logFileName, testCase, expectedNewFileName string, t *testing.T, toBeExecutedForTest func()) {
 	entriesBefore := testutil.DetermineExistingTestCaseFilePathsAt(testCase, testResourceTarget)
 
 	toBeExecutedForTest()

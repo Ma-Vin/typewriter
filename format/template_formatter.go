@@ -193,7 +193,7 @@ func determineReplacement(isSorted bool, placeholder string, index int) string {
 }
 
 // Replace a token for an environment key name or value. If its sorted, an index is provided.
-func replacePlaceholder(placeholder string, template *string, isSorted bool, isKey bool, pairIndex int, index int) string {
+func replacePlaceholder(placeholder string, template *string, isSorted, isKey bool, pairIndex, index int) string {
 	var variableName string
 	var typeFormat = "v"
 	if isKey {
@@ -267,7 +267,7 @@ func determineLengthAndSortedPlaceholder(template *string, placeholder string) (
 }
 
 // checks wether placeholders are sorted or not and sets the sorting property
-func checkPlaceholderSorting(isSorted *bool, currentValue int, reachedMaxValue int, isKeyPlaceholder bool, currentCount int) {
+func checkPlaceholderSorting(isSorted *bool, currentValue, reachedMaxValue int, isKeyPlaceholder bool, currentCount int) {
 	if currentValue < reachedMaxValue {
 		*isSorted = false
 	} else if *isSorted {

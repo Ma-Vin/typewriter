@@ -29,7 +29,7 @@ func (s TestAppender) Write(logValues *common.LogValues) {
 	*s.content = append(*s.content, fmt.Sprint(logValues.Severity, logValues.Message))
 }
 
-func (s TestAppender) WriteWithCorrelation(severity int, correlationId string, message string) {
+func (s TestAppender) WriteWithCorrelation(severity int, correlationId, message string) {
 	*s.content = append(*s.content, fmt.Sprint(severity, correlationId, message))
 }
 
@@ -64,7 +64,7 @@ func (c testContext) Value(key any) any {
 	return nil
 }
 
-func CreateGeneralLoggerForTest(appender *appender.Appender, severity int, isCallerToSet bool, withErrorCallStack bool) GeneralLogger {
+func CreateGeneralLoggerForTest(appender *appender.Appender, severity int, isCallerToSet, withErrorCallStack bool) GeneralLogger {
 	commonConfig := config.CommonLoggerConfig{CorrelationIdKey: "correlationId"}
 	return CreateGeneralLoggerFromConfig(config.GeneralLoggerConfig{
 		Common:             &commonConfig,
