@@ -81,9 +81,9 @@ fi
 printf 'Changes since %s.\n' "$previous_tag"
 
 if [[ -n "$features" ]]; then
-  printf '\n## Features:\n%s\n' "$(printf '%s\n' "$features" | sed 's/^/- /')"
+  printf '\n## Features:\n\n%s\n' "$(printf '%s\n' "$features" | sed 's/^/- /')"
 fi
 
 if [[ -n "$fixes" ]]; then
-  printf '\n## Fixes:\n%s\n' "$(printf '%s\n' "$fixes" | sed 's/^/- /')"
+  printf '\n## Fixes:\n\n%s\n' "$(printf '%s\n' "$fixes" | sed 's/^/- /')"
 fi
